@@ -1,0 +1,11 @@
+
+numpy
+pandas
+scikit-learn
+matplotlib
+joblib
+PyYAML
+pytest
+ruff
+streamlit>=1.50
+openpyxl

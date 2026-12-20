@@ -1,0 +1,48 @@
+# Settings shared by every run. A run can override any of them.
+defaults:
+  train_path: data/raw/dataset_E_train.csv
+  val_path: data/raw/dataset_E_val.csv
+  seed: 42
+
+# Default model settings, chosen by the model name. A run can override them.
+model_defaults:
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    min_samples_leaf: 4
+    random_state: 42
+  gradient_boosting:
+    n_estimators: 200
+    learning_rate: 0.05
+    max_depth: 3
+    random_state: 42
+
+runs:
+  - name: rf_features_h84
+    approach: features
+    model: random_forest
+    horizon: 84
+
+  - name: rf_features_h28
+    approach: features
+    model: random_forest
+    horizon: 28
+
+  - name: rf_window14_h84
+    approach: windowed
+    model: random_forest
+    horizon: 84
+    window_size: 14
+
+  - name: rf_window28_h84
+    approach: windowed
+    model: random_forest
+    horizon: 84
+    window_size: 28
+    params: {n_estimators: 100, max_depth: null, min_samples_leaf: 1}
+
+  - name: gb_window28_h84
+    approach: windowed
+    model: gradient_boosting
+    horizon: 84
+    window_size: 28
