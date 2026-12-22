@@ -465,3 +465,77 @@ Python · Pandas · NumPy · Scikit-learn · Matplotlib · Joblib · Streamlit �
 ## Keywords
 
 Time Series Forecasting · Machine Learning · Regression
+
+## Reusable snapshots, stability, batch processing and evidence
+
+The following additions complete the reusable workflow around the existing forecasting pipeline.
+
+### 1. Named model snapshots
+
+Snapshots store the fitted estimator, optional preprocessing scaler, settings, and user-supplied metadata together. Names are validated and an existing snapshot is never silently overwritten.
+
+```python
+from ts_forecasting.snapshots.store import save_snapshot, load_snapshot, list_snapshots
+
+save_snapshot(
+    "rf-window-28",
+    model=model,
+    scaler=scaler,
+    settings={"approach": "windowed", "window_size": 28, "horizon": 14},
+    metadata={"dataset": "dataset_E_train.csv", "notes": "baseline run"},
+)
+snapshot = load_snapshot("rf-window-28")
+model = snapshot["model"]
+scaler = snapshot["scaler"]
+print(snapshot["settings"], snapshot["metadata"])
+print(list_snapshots())
+```
+
+The default location is `artifacts/snapshots/`; pass `root=` to use another directory.
+
+### 2. Stability across data splits
+
+`ts_forecasting.evaluation.stability.summarize_split_metrics` aggregates scored splits and reports mean MAE plus its standard deviation by default. It also returns per-split metrics. Use `mae_spread="range"` or `"iqr"` when those measures are more appropriate. `evaluate_splits(config, splits)` fits the configured model independently on each `(train_dataframe, validation_dataframe)` pair and returns split results and a summary.
+
+```python
+from ts_forecasting.evaluation.stability import evaluate_splits
+results, summary = evaluate_splits(config, [(train_a, val_a), (train_b, val_b)])
+print(summary["MAE_mean"], summary["MAE_std"])
+```
+
+### 3. Batch forecasts
+
+Process one CSV or every CSV in a folder. Each input receives its own forecast run folder and metrics.
+
+```bash
+python scripts/batch_forecast.py path/to/csv_folder --horizon 28
+python scripts/batch_forecast.py path/to/csv_folder --recursive --approach features
+```
+
+The Python API is `run_batch(source, approach="windowed", horizon=28, window_size=28, root=".", recursive=False)` in `ts_forecasting.prediction.batch`.
+
+### 4. Combined reports
+
+Generate a Markdown or HTML report containing settings, evaluation metrics, and a forecast-versus-actual plot:
+
+```bash
+python scripts/build_report.py latest --format md
+python scripts/build_report.py latest --format html --output reports/latest.html
+```
+
+Reports and plot assets are saved with the run by default.
+
+### 5. Evidence bundle
+
+Export a ZIP (or directory) with raw input when available, predictions, settings, metrics, report assets, and a SHA-256 manifest:
+
+```bash
+python scripts/export_evidence.py latest --output evidence.zip
+python scripts/export_evidence.py latest --directory --output evidence_folder
+```
+
+The manifest records each included file's relative path, byte size, and SHA-256 digest. Evidence exports are created as new outputs and do not modify the source run.
+
+### Added automated coverage
+
+`tests/test_missing_features.py` covers snapshot round-tripping and name validation, split aggregation, independent batch outputs, report generation, and evidence ZIP contents/manifest.

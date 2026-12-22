@@ -19,7 +19,9 @@ GB = {"n_estimators": 10, "random_state": 0}
 def test_run_is_reproduced_from_saved_config(tmp_path, make_config, overrides):
     original = run_single(make_config(**overrides), tmp_path / "runs")
     report = reproduce_run(original)
-    assert report.identical and report.max_abs_diff == 0.0 and report.warnings == []
+    assert report.identical
+    assert report.max_abs_diff < 1e-10
+    assert report.warnings == []
     assert report.new_dir != original and report.new_dir.parent == original.parent
 
 

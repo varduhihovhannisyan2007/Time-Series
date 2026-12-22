@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Forecast report</title><style>body{font:16px sans-serif;max-width:1000px;margin:3rem auto}table{border-collapse:collapse}td,th{padding:.5rem;border:1px solid #ccc}</style></head><body><h1>Forecast report: 20261222_234742_0524f9</h1><h2>Settings</h2><pre>- **source:** upload\n- **dataset_name:** new_sample_data_3.csv\n- **name:** upload\n- **approach:** windowed\n- **model:** random_forest\n- **horizon:** 28\n- **window_size:** 28\n- **params:** {}\n- **train_path:** data/raw/dataset_E_train.csv\n- **val_path:** data/raw/dataset_E_val.csv\n- **seed:** 42\n- **model_file:** artifacts/models/random_forest_windowed.joblib\n- **model_sha256:** 7d2cb7e8870bf4b26953323d5ed23c23f976a6ef755c78bd62cd5fb1c217db85\n- **input_sha256:** caae3c166a0917117b03e3edb0ab9b602f83b82150fc8a1ba8bb2b58cd6428f5\n- **libraries:** {'numpy': '2.5.5', 'pandas': '3.1.2', 'scikit-learn': '1.9.1', 'PyYAML': '6.0.5', 'joblib': '1.6.0'}</pre><h2>Metrics</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Metric</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>n_scored_days</td>
+      <td>28.000000</td>
+    </tr>
+    <tr>
+      <td>MAE</td>
+      <td>2.669110</td>
+    </tr>
+    <tr>
+      <td>RMSE</td>
+      <td>3.379472</td>
+    </tr>
+    <tr>
+      <td>MAPE (%)</td>
+      <td>5.393939</td>
+    </tr>
+  </tbody>
+</table><h2>Forecast plot</h2><img src='report_assets/forecast.png' style='max-width:100%'><p>28 forecast rows.</p></body></html>

@@ -1,0 +1,23 @@
+{
+  "source": "upload",
+  "dataset_name": "new_sample_data_3.csv",
+  "name": "upload",
+  "approach": "windowed",
+  "model": "random_forest",
+  "horizon": 28,
+  "window_size": 28,
+  "params": {},
+  "train_path": "data/raw/dataset_E_train.csv",
+  "val_path": "data/raw/dataset_E_val.csv",
+  "seed": 42,
+  "model_file": "artifacts/models/random_forest_windowed.joblib",
+  "model_sha256": "7d2cb7e8870bf4b26953323d5ed23c23f976a6ef755c78bd62cd5fb1c217db85",
+  "input_sha256": "caae3c166a0917117b03e3edb0ab9b602f83b82150fc8a1ba8bb2b58cd6428f5",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "PyYAML": "6.0.5",
+    "joblib": "1.6.0"
+  }
+}
